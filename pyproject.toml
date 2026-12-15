@@ -1,0 +1,19 @@
+[project]
+name = "lake-query-performance"
+version = "0.1.0"
+description = "Delta log replay, file pruning and DuckDB: a reproducible lake read-path benchmark"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Piyush Tiwari" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
