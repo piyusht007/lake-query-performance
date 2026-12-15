@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    env:
+      # Fully offline: a synthetic table on local disk with simulated object-store latency. No cloud credentials.
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Tests (pytest)
+        run: pytest
+
+      - name: Benchmark smoke run (tiny table)
+        run: >
+          python -m bench.run_benchmark --days 2 --hours 12 --runs 1 --latencies 0 2
+          --data-dir ci-results/data --docs-dir ci-results
+
+      - name: Diagrams are up to date with docs/results.json
+        run: |
+          python docs/diagrams/build_svgs.py
+          git diff --exit-code -- docs/diagrams
