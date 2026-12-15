@@ -1,0 +1,167 @@
+{
+  "dataset": {
+    "version": 337,
+    "active_files": 1228,
+    "rows": 264000,
+    "commit_files": 338,
+    "checkpoints": 6,
+    "bytes": 13916735,
+    "seconds": 31.5
+  },
+  "scenarios": [
+    {
+      "latency_ms": 0.0,
+      "rows": [
+        {
+          "key": "a",
+          "strategy": "(a) naive full scan",
+          "cold_ms": 1873.8,
+          "warm_median_ms": 1205.9,
+          "warm_min_ms": 1199.9,
+          "files_active": 1228,
+          "files_scanned": 1228,
+          "rows_scanned": 264000,
+          "cold_requests": 1268,
+          "warm_requests": 1268,
+          "warm_mb_read": 14.84,
+          "speedup_vs_a": 1.0
+        },
+        {
+          "key": "b",
+          "strategy": "(b) + partition pruning",
+          "cold_ms": 112.9,
+          "warm_median_ms": 108.9,
+          "warm_min_ms": 105.6,
+          "files_active": 1228,
+          "files_scanned": 72,
+          "rows_scanned": 14400,
+          "cold_requests": 112,
+          "warm_requests": 112,
+          "warm_mb_read": 1.71,
+          "speedup_vs_a": 11.1
+        },
+        {
+          "key": "c",
+          "strategy": "(c) + stats pruning & projection",
+          "cold_ms": 58.3,
+          "warm_median_ms": 52.1,
+          "warm_min_ms": 49.7,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 49,
+          "warm_mb_read": 1.02,
+          "speedup_vs_a": 23.1
+        },
+        {
+          "key": "d",
+          "strategy": "(d) + cached snapshot",
+          "cold_ms": 53.8,
+          "warm_median_ms": 17.4,
+          "warm_min_ms": 16.1,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 10,
+          "warm_mb_read": 0.1,
+          "speedup_vs_a": 69.3
+        },
+        {
+          "key": "e",
+          "strategy": "(e) + file cache & DuckDB",
+          "cold_ms": 154.7,
+          "warm_median_ms": 25.2,
+          "warm_min_ms": 24.2,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 1,
+          "warm_mb_read": 0.0,
+          "speedup_vs_a": 47.9
+        }
+      ],
+      "delta_rs_reference_ms": 643.7,
+      "result_groups": 5
+    },
+    {
+      "latency_ms": 15.0,
+      "rows": [
+        {
+          "key": "a",
+          "strategy": "(a) naive full scan",
+          "cold_ms": 2919.1,
+          "warm_median_ms": 2935.5,
+          "warm_min_ms": 2918.0,
+          "files_active": 1228,
+          "files_scanned": 1228,
+          "rows_scanned": 264000,
+          "cold_requests": 1268,
+          "warm_requests": 1268,
+          "warm_mb_read": 14.84,
+          "speedup_vs_a": 1.0
+        },
+        {
+          "key": "b",
+          "strategy": "(b) + partition pruning",
+          "cold_ms": 319.6,
+          "warm_median_ms": 319.7,
+          "warm_min_ms": 318.1,
+          "files_active": 1228,
+          "files_scanned": 72,
+          "rows_scanned": 14400,
+          "cold_requests": 112,
+          "warm_requests": 112,
+          "warm_mb_read": 1.71,
+          "speedup_vs_a": 9.2
+        },
+        {
+          "key": "c",
+          "strategy": "(c) + stats pruning & projection",
+          "cold_ms": 193.8,
+          "warm_median_ms": 182.5,
+          "warm_min_ms": 180.9,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 49,
+          "warm_mb_read": 1.02,
+          "speedup_vs_a": 16.1
+        },
+        {
+          "key": "d",
+          "strategy": "(d) + cached snapshot",
+          "cold_ms": 180.5,
+          "warm_median_ms": 59.5,
+          "warm_min_ms": 58.5,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 10,
+          "warm_mb_read": 0.1,
+          "speedup_vs_a": 49.3
+        },
+        {
+          "key": "e",
+          "strategy": "(e) + file cache & DuckDB",
+          "cold_ms": 250.9,
+          "warm_median_ms": 38.1,
+          "warm_min_ms": 37.7,
+          "files_active": 1228,
+          "files_scanned": 9,
+          "rows_scanned": 1800,
+          "cold_requests": 49,
+          "warm_requests": 1,
+          "warm_mb_read": 0.0,
+          "speedup_vs_a": 77.0
+        }
+      ],
+      "delta_rs_reference_ms": 625.5,
+      "result_groups": 5
+    }
+  ]
+}
